@@ -2,7 +2,7 @@
 
 This repository is the public release-artifact store for the Wasif ArcGIS Pro add-in.
 
-**Customer-facing distribution is handled by Wasif on Anvil.** Users should download the add-in through the Wasif Anvil page, not by browsing GitHub. GitHub Releases are the versioned backend storage for the signed/packaged ArcGIS Pro add-in.
+**Customer-facing distribution is handled by Wasif on Anvil.** Users should download the add-in through the Wasif Anvil page, not by browsing GitHub. GitHub Releases are the versioned backend storage for the packaged ArcGIS Pro add-in.
 
 ## Release architecture
 
@@ -27,8 +27,13 @@ Use Semantic Versioning. Keep the release tag, package filename, manifest versio
 
 1. Build the add-in from the corresponding source revision using the project build script.
 2. Confirm the resulting `.esriAddInX` installs in the target ArcGIS Pro version and the add-in loads successfully.
-3. Rename/copy the final package to the exact versioned filename above.
-4. Calculate SHA-256 from the final package. Do not hash an intermediate DLL, ZIP, or source folder.
+3. Run `scripts/Prepare-Release.ps1` to copy the package into `dist/` using the required versioned filename and generate its SHA-256 file. Example:
+
+   ```powershell
+   powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\scripts\Prepare-Release.ps1" -Version 0.3.0 -AddinPath "C:\path\to\WasifArcGISPro.esriAddInX"
+   ```
+
+4. Upload the two generated files from `dist/` to the matching GitHub Release. Do not hash an intermediate DLL, ZIP, or source folder.
 5. Create GitHub Release tag `vX.Y.Z`, attach the `.esriAddInX` and matching `.sha256` file, and publish release notes.
 6. Update `manifest.json` on `main` with the actual version, minimum supported version, exact SHA-256, and publication date. Never commit placeholder hashes or URLs.
 7. Update the Anvil backend so the manifest endpoint serves the new manifest and the download endpoint redirects to the matching GitHub asset.
