@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/MohammedAtahir/wasifarcpro-releases/main/manifest.schema.json",
+  "title": "Wasif ArcGIS Pro release manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "product_id",
+    "latest_version",
+    "min_supported_version",
+    "installer_url",
+    "release_notes_url",
+    "sha256",
+    "published_at"
+  ],
+  "properties": {
+    "product_id": {
+      "const": "wasif-arcpro"
+    },
+    "latest_version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "min_supported_version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "installer_url": {
+      "const": "https://worthy-serpentine-gallinule.anvil.app/download/wasif-arcpro"
+    },
+    "release_notes_url": {
+      "const": "https://worthy-serpentine-gallinule.anvil.app/wasif-arcpro/changelog"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "published_at": {
+      "type": "string",
+      "format": "date"
+    }
+  }
+}
