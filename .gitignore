@@ -1,0 +1,14 @@
+# Local build outputs and temporary packages
+bin/
+obj/
+dist/
+*.esriAddInX
+*.sha256
+
+# Local/editor files
+.vs/
+.vscode/
+*.user
+*.suo
+.DS_Store
+Thumbs.db
